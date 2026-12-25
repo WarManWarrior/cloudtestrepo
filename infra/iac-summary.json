@@ -1,0 +1,15 @@
+{
+  "app_name": "run-1583c644",
+  "aws_region": "us-east-1",
+  "calibration_available": true,
+  "data_services": {
+    "mongodb": false,
+    "postgres": false,
+    "redis": false,
+    "redis_engine": "redis"
+  },
+  "environment": "prod",
+  "framework": "fastapi",
+  "note": "static validation only; no live 1M-RPS claim",
+  "support_tier": "tier1_native"
+}

@@ -1,0 +1,28 @@
+framework:
+  - terraform
+quiet: true
+compact: true
+# Narrow, documented exceptions only. Core encryption, private-subnet,
+# WAF, TLS, EKS logging, flow-log, and IAM-scope checks are satisfied in
+# the templates; these require external resources or are false positives.
+skip-check:
+  # Karpenter requires account-wide EC2 discovery; IRSA and cluster tags scope it.
+  - CKV_AWS_288
+  - CKV_AWS_290
+  - CKV_AWS_355
+  # Single-origin application; multi-region CloudFront failover is an operator extension.
+  - CKV_AWS_310
+  # Global application requires unrestricted geo access; WAF rate limits remain active.
+  - CKV_AWS_374
+  # AZ filter is pinned to opt-in-not-required; Checkov requires a static zone-id list.
+  - CKV_AWS_394
+  # S3 bucket is the ALB/CloudFront access-log target, not a CloudFront origin.
+  - CKV2_AWS_46
+  # WAF includes AWSManagedRulesKnownBadInputsRuleSet; Checkov's AMR parser misses it.
+  - CKV2_AWS_47
+  - CKV2_AWS_76
+  # Log-archive bucket access logging, event notifications, and cross-region
+  # replication require a separate account-level log-archive/DR bucket.
+  - CKV_AWS_18
+  - CKV_AWS_144
+  - CKV2_AWS_62

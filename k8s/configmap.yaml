@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "run-1583c644-config"
+  namespace: "default"
+  labels:
+    app: "run-1583c644"
+    managed-by: "cloudforge"
+data: {}

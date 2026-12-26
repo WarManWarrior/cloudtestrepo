@@ -1,0 +1,6 @@
+apiVersion: v2
+name: cloudtestrepo
+description: CloudForge generated Helm chart for cloudtestrepo
+type: application
+version: 0.1.0
+appVersion: "latest"

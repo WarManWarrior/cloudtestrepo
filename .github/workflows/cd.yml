@@ -46,7 +46,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - run: tflint --recursive --chdir=infra --config "$PWD/infra/tflint.hcl"
-      - run: helm lint deploy/helm/run-ae6cefe0 -f deploy/helm/run-ae6cefe0/values-dev.yaml
+      - run: helm lint deploy/helm/cloudtestrepo -f deploy/helm/cloudtestrepo/values-dev.yaml
       - name: Explain a skipped plan
         if: vars.AWS_ROLE_ARN == '' || vars.TF_STATE_BUCKET == ''
         run: echo "::notice::Static checks only. Set the AWS_ROLE_ARN, AWS_REGION and TF_STATE_BUCKET repository variables to add a Terraform plan."
@@ -86,6 +86,6 @@ jobs:
       - uses: azure/setup-helm@v5
       - run: |
           aws eks update-kubeconfig --name cloudforge-prod --region "${AWS_REGION}"
-          helm upgrade --install run-ae6cefe0 deploy/helm/run-ae6cefe0 \
+          helm upgrade --install cloudtestrepo deploy/helm/cloudtestrepo \
             --namespace default --create-namespace \
-            --values deploy/helm/run-ae6cefe0/values-prod.yaml --atomic --wait --timeout 10m
+            --values deploy/helm/cloudtestrepo/values-prod.yaml --atomic --wait --timeout 10m

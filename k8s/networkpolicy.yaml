@@ -1,15 +1,15 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: run-ae6cefe0-workload
+  name: cloudtestrepo-workload
   namespace: default
   labels:
-    app: run-ae6cefe0
+    app: cloudtestrepo
     managed-by: cloudforge
 spec:
   podSelector:
     matchLabels:
-      app: run-ae6cefe0
+      app: cloudtestrepo
   policyTypes:
   - Ingress
   - Egress

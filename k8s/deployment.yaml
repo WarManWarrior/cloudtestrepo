@@ -1,27 +1,27 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: "run-ae6cefe0"
+  name: "cloudtestrepo"
   namespace: "default"
   labels:
-    app: "run-ae6cefe0"
+    app: "cloudtestrepo"
     managed-by: "cloudforge"
   annotations:
-    cloudforge.io/n-max: "20"
+    cloudforge.io/n-max: "1"
     cloudforge.io/port: "8000"
     cloudforge.io/health-path: "/health"
     cloudforge.io/security-context: "hardened"
-    cloudforge.io/calibration-id: "cal-d0efd87bb69aa5ee"
-    cloudforge.io/calibration-sha256: "d0efd87bb69aa5ee7271e44634055205d80c64a6adcc163c7d91ccd7b616cb2e"
+    cloudforge.io/calibration-id: "cal-39506292a4c3bd7f"
+    cloudforge.io/calibration-sha256: "39506292a4c3bd7f74a72e4547b3e116bb54bc5241c3809cc9b34f9334770bfa"
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app: "run-ae6cefe0"
+      app: "cloudtestrepo"
   template:
     metadata:
       labels:
-        app: "run-ae6cefe0"
+        app: "cloudtestrepo"
     spec:
       automountServiceAccountToken: false
       securityContext:
@@ -29,7 +29,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       containers:
-        - name: "run-ae6cefe0"
+        - name: "cloudtestrepo"
           image: "cloudforge/workload:latest"
           imagePullPolicy: IfNotPresent
           ports:

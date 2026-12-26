@@ -1,0 +1,24 @@
+name: CloudForge CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: "pip install --no-cache-dir -r requirements.txt"
+      - run: if [ -d tests ]; then python -m pip install pytest && python -m pytest -q; else echo "no tests directory"; fi
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          tags: "cloudforge/workload:latest"

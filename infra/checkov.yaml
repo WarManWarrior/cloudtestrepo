@@ -1,0 +1,6 @@
+framework:
+  - terraform
+quiet: true
+compact: true
+# Accepted exceptions are `checkov:skip` comments inside the resource they
+# refer to, each with its reason, so every Checkov run sees the same result.

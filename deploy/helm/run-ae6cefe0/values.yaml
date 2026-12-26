@@ -1,0 +1,75 @@
+app:
+  name: "run-ae6cefe0"
+  framework: "fastapi"
+  supportTier: "tier1_native"
+  adapterId: "fastapi"
+  adapterVersion: "1.0.0"
+  priorKind: "ast"
+  partialDiscovery: false
+  containerPort: 8000
+  healthPath: "/health"
+  startupPath: "/healthz"
+  hostname: "app.example.com"
+image:
+  repository: "cloudforge/workload"
+  tag: "latest"
+  pullPolicy: "IfNotPresent"
+replicaCount: 1
+nMin: 1
+nMax: 20
+statelessConfirmed: false
+securityContext:
+  runAsNonRoot: true
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  dropAllCapabilities: true
+writablePaths:
+  - "/tmp"
+calibration:
+  available: true
+  cMaxCpuCores: 0.7233281733051987
+  cMaxMemBytes: 648466
+  mIdleBytes: 33248597
+  mPeakBytes: 33812480
+  deltaTBootSeconds: 1.1457053910000923
+  calibrationId: "cal-d0efd87bb69aa5ee"
+  calibrationSha256: "d0efd87bb69aa5ee7271e44634055205d80c64a6adcc163c7d91ccd7b616cb2e"
+  priorKind: "ast"
+  source: "stage3b_residual_ridge"
+resources:
+  requests:
+    cpu: "543m"
+    memory: "64Mi"
+  limits:
+    memory: "128Mi"
+backingServices:
+ingress:
+  enabled: true
+  className: "alb"
+  annotations:
+    alb.ingress.kubernetes.io/scheme: "internet-facing"
+    alb.ingress.kubernetes.io/target-type: "ip"
+    alb.ingress.kubernetes.io/listen-ports: "[{\"HTTP\":80},{\"HTTPS\":443}]"
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/healthcheck-path: "/health"
+  tls:
+    -
+      hosts:
+        - "app.example.com"
+      secretName: "cloudforge-tls"
+externalSecrets:
+  enabled: true
+  secretStore: "aws-secrets-manager"
+  remoteRefs:
+    -
+      secretKey: "cloudforge/app"
+      remoteKey: "cloudforge/run-ae6cefe0"
+autoscaling:
+  enabled: true
+  minReplicas: 1
+  maxReplicas: 20
+  targetCPUUtilizationPercentage: 70
+topologySpread:
+  enabled: true
+  topologyKey: "topology.kubernetes.io/zone"
+  whenUnsatisfiable: "ScheduleAnyway"

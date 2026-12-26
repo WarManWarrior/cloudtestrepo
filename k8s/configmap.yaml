@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: "run-ae6cefe0-config"
+  namespace: "default"
+  labels:
+    app: "run-ae6cefe0"
+    managed-by: "cloudforge"
+data: {}

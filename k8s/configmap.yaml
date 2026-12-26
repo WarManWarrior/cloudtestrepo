@@ -1,9 +1,9 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
-  name: "run-ae6cefe0-config"
+  name: "cloudtestrepo-config"
   namespace: "default"
   labels:
-    app: "run-ae6cefe0"
+    app: "cloudtestrepo"
     managed-by: "cloudforge"
 data: {}

@@ -1,0 +1,75 @@
+app:
+  name: "cloudtestrepo"
+  framework: "fastapi"
+  supportTier: "tier2_universal"
+  adapterId: "byod"
+  adapterVersion: "1.0.0"
+  priorKind: "ast"
+  partialDiscovery: false
+  containerPort: 8000
+  healthPath: "/health"
+  startupPath: "/healthz"
+  hostname: "app.example.com"
+image:
+  repository: "cloudforge/workload"
+  tag: "latest"
+  pullPolicy: "IfNotPresent"
+replicaCount: 1
+nMin: 1
+nMax: 1
+statelessConfirmed: false
+securityContext:
+  runAsNonRoot: true
+  readOnlyRootFilesystem: true
+  allowPrivilegeEscalation: false
+  dropAllCapabilities: true
+writablePaths:
+  - "/tmp"
+calibration:
+  available: true
+  cMaxCpuCores: 0.7238462168484
+  cMaxMemBytes: 788208
+  mIdleBytes: 33098410
+  mPeakBytes: 33783808
+  deltaTBootSeconds: 1.4135894540004301
+  calibrationId: "cal-39506292a4c3bd7f"
+  calibrationSha256: "39506292a4c3bd7f74a72e4547b3e116bb54bc5241c3809cc9b34f9334770bfa"
+  priorKind: "ast"
+  source: "stage3b_residual_ridge"
+resources:
+  requests:
+    cpu: "543m"
+    memory: "64Mi"
+  limits:
+    memory: "128Mi"
+backingServices:
+ingress:
+  enabled: true
+  className: "alb"
+  annotations:
+    alb.ingress.kubernetes.io/scheme: "internet-facing"
+    alb.ingress.kubernetes.io/target-type: "ip"
+    alb.ingress.kubernetes.io/listen-ports: "[{\"HTTP\":80},{\"HTTPS\":443}]"
+    alb.ingress.kubernetes.io/ssl-redirect: "443"
+    alb.ingress.kubernetes.io/healthcheck-path: "/health"
+  tls:
+    -
+      hosts:
+        - "app.example.com"
+      secretName: "cloudforge-tls"
+externalSecrets:
+  enabled: true
+  secretStore: "aws-secrets-manager"
+  remoteRefs:
+    -
+      secretKey: "cloudforge/app"
+      remoteKey: "cloudforge/cloudtestrepo"
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 1
+  targetCPUUtilizationPercentage: 70
+topologySpread:
+  enabled: true
+  topologyKey: "topology.kubernetes.io/zone"
+  whenUnsatisfiable: "ScheduleAnyway"

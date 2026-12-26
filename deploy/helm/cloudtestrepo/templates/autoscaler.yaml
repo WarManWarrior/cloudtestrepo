@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.app.name }}-controller-config
+data:
+  CF_N_MIN: {{ .Values.nMin | quote }}
+  CF_N_MAX: {{ .Values.nMax | quote }}
+  CF_THETA_SAFETY: "0.75"
+  CF_POD_PORT: {{ .Values.app.containerPort | quote }}
+  CF_HEALTH_PATH: {{ .Values.app.healthPath | quote }}
+  CF_C_MAX_CPU: "0.7238462168484"
+  CF_M_IDLE_BYTES: "33098410"
+  CF_M_PEAK_BYTES: "33783808"
+  CF_PRIOR_KIND: "ast"
+  CF_SUPPORT_TIER: "tier2_universal"
+  CF_ADAPTER_ID: "byod"
+  CF_ADAPTER_VERSION: "1.0.0"

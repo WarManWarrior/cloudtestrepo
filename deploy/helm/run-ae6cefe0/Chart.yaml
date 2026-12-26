@@ -1,0 +1,6 @@
+apiVersion: v2
+name: run-ae6cefe0
+description: CloudForge generated Helm chart for run-ae6cefe0
+type: application
+version: 0.1.0
+appVersion: "latest"

@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: "run-ae6cefe0"
+  namespace: "default"
+  labels:
+    app: "run-ae6cefe0"
+    managed-by: "cloudforge"
+  annotations:
+    cloudforge.io/n-max: "20"
+    cloudforge.io/port: "8000"
+    cloudforge.io/health-path: "/health"
+    cloudforge.io/security-context: "hardened"
+    cloudforge.io/calibration-id: "cal-d0efd87bb69aa5ee"
+    cloudforge.io/calibration-sha256: "d0efd87bb69aa5ee7271e44634055205d80c64a6adcc163c7d91ccd7b616cb2e"
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: "run-ae6cefe0"
+  template:
+    metadata:
+      labels:
+        app: "run-ae6cefe0"
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: "run-ae6cefe0"
+          image: "cloudforge/workload:latest"
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          resources:
+            requests:
+              cpu: "543m"
+              memory: "64Mi"
+            limits:
+              memory: "128Mi"
+          startupProbe:
+            httpGet:
+              path: "/health"
+              port: 8000
+            periodSeconds: 5
+            failureThreshold: 3
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: "/health"
+              port: 8000
+            initialDelaySeconds: 2
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: "/health"
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          env:
+            - name: "PORT"
+              value: "8000"
+          volumeMounts:
+            - name: writable-1
+              mountPath: "/tmp"
+      volumes:
+        - name: writable-1
+          emptyDir: {}
